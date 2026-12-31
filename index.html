@@ -4,20 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A New Year's Surprise For You ✨</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        /* Custom Fonts */
         .font-script { font-family: 'Great Vibes', cursive; }
         .font-serif-elegant { font-family: 'Playfair Display', serif; }
         .font-sans-clean { font-family: 'Poppins', sans-serif; }
 
-        /* Deep Midnight & Rose Gold Gradient Background */
         body {
             background: radial-gradient(ellipse at bottom, #1e153a 0%, #0d0a1a 58%, #05030a 100%);
             min-height: 100vh;
@@ -25,7 +21,6 @@
             color: #f8f5f2;
         }
 
-        /* Glassmorphism Utilities */
         .glass-card {
             background: rgba(255, 255, 255, 0.045);
             backdrop-filter: blur(18px);
@@ -42,36 +37,29 @@
             transition: all 0.3s ease;
         }
         .glass-btn:hover {
-            background: rgba(255, 215, 175, 0.16);
+            background: rgba(255, 255, 255, 0.16);
             border-color: rgba(255, 215, 175, 0.55);
             transform: translateY(-1px);
         }
 
-        /* Text Gradients */
         .text-gold-gradient {
             background: linear-gradient(135deg, #fce3c8 0%, #e8a598 48%, #f5d09b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Smooth Float & Glow Animations */
         @keyframes gentleFloat {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-7px); }
         }
-        .animate-float {
-            animation: gentleFloat 6s ease-in-out infinite;
-        }
+        .animate-float { animation: gentleFloat 6s ease-in-out infinite; }
 
         @keyframes pulseGlow {
             0%, 100% { box-shadow: 0 0 22px rgba(232, 165, 152, 0.2), 0 0 45px rgba(167, 139, 250, 0.12); }
             50% { box-shadow: 0 0 38px rgba(245, 208, 155, 0.38), 0 0 65px rgba(192, 132, 252, 0.25); }
         }
-        .animate-glow {
-            animation: pulseGlow 4s ease-in-out infinite;
-        }
+        .animate-glow { animation: pulseGlow 4s ease-in-out infinite; }
 
-        /* State Transitions */
         .view-section {
             transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -93,12 +81,6 @@
             height: auto;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
-        ::-webkit-scrollbar-thumb { background: rgba(232, 165, 152, 0.35); border-radius: 999px; }
-
-        /* Polaroid Card Styling */
         .polaroid-card {
             background: rgba(255, 255, 255, 0.07);
             backdrop-filter: blur(12px);
@@ -113,18 +95,10 @@
             z-index: 10;
         }
 
-        /* Secret Box Reveal */
-        .secret-envelope-wrap {
-            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
-        }
-        .secret-opened .secret-envelope-wrap {
-            transform: scale(0.94);
-        }
         .secret-note-panel {
             transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, transform 0.7s ease;
         }
 
-        /* Cinematic Full-Screen Midnight Text Reveal Overlay */
         #cinematicRevealOverlay {
             background: radial-gradient(ellipse at center, rgba(22, 13, 38, 0.62) 0%, rgba(5, 3, 10, 0.9) 100%);
             backdrop-filter: blur(5px);
@@ -151,7 +125,6 @@
             background-size: 220% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 28px rgba(245, 208, 155, 0.55), 0 0 60px rgba(232, 165, 152, 0.35);
             animation: letterBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards, goldSweep 3.5s linear infinite;
         }
         .reveal-space { display: inline-block; width: 0.35em; }
@@ -175,46 +148,18 @@
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 24px rgba(245, 208, 155, 0.65));
             animation: yearPop 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards, goldSweep 3s linear infinite;
         }
         @keyframes subtitleFade {
             0% { opacity: 0; transform: translateY(14px); }
             100% { opacity: 1; transform: translateY(0); }
         }
-        .animate-subtitle-fade {
-            opacity: 0;
-            animation: subtitleFade 1s ease forwards;
-        }
-        @keyframes flareSweep {
-            0% { transform: translateX(-120%); opacity: 0; }
-            50% { opacity: 0.9; }
-            100% { transform: translateX(120%); opacity: 0; }
-        }
-        .light-sweep-bar {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(252, 227, 200, 0.85), rgba(232, 165, 152, 0.9), transparent);
-            box-shadow: 0 0 20px rgba(245, 208, 155, 0.8);
-            animation: flareSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            pointer-events: none;
-        }
+        .animate-subtitle-fade { opacity: 0; animation: subtitleFade 1s ease forwards; }
 
-        /* Creator Controls Hidden by Default */
-        .creator-only {
-            display: none !important;
-        }
-        body.creator-mode .creator-only {
-            display: flex !important;
-        }
-        body.creator-mode button.creator-only {
-            display: inline-flex !important;
-        }
+        .creator-only { display: none !important; }
+        body.creator-mode .creator-only { display: flex !important; }
+        body.creator-mode button.creator-only { display: inline-flex !important; }
 
-        /* Discreet Secret Creator Trigger (bottom-right corner) */
         #secret-creator-trigger {
             position: fixed;
             bottom: 12px;
@@ -228,122 +173,78 @@
             line-height: 1;
             padding: 8px;
             cursor: pointer;
-            transition: opacity 0.25s ease, transform 0.25s ease;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-        #secret-creator-trigger:hover,
-        body.creator-mode #secret-creator-trigger {
-            opacity: 0.65;
-        }
-        #secret-creator-trigger:active {
-            transform: scale(0.9);
-        }
+        #secret-creator-trigger:hover, body.creator-mode #secret-creator-trigger { opacity: 0.65; }
     </style>
 </head>
-<body class="font-sans-clean antialiased relative flex flex-col items-center justify-center min-h-screen selection:bg-rose-300/30 selection:text-amber-100">
+<body class="font-sans-clean antialiased relative flex flex-col items-center justify-center min-h-screen">
 
-    <!-- Fullscreen Background Canvas (Stars, Bokeh, Multi-Layered Fireworks & Hearts) -->
     <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Soft Ambient Glow Orbs -->
-    <div class="fixed top-1/4 -left-24 w-72 h-72 bg-purple-400/10 rounded-full blur-[110px] pointer-events-none z-0"></div>
-    <div class="fixed bottom-1/4 -right-24 w-80 h-80 bg-amber-300/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
-
-    <!-- ================= CINEMATIC FULL-SCREEN REVEAL OVERLAY ================= -->
     <div id="cinematicRevealOverlay" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-6 text-center overlay-hidden">
         <div class="relative max-w-4xl w-full flex flex-col items-center">
-            <div id="sweepFlareContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
-
             <p id="revealTopTag" class="text-[11px] sm:text-xs uppercase tracking-[0.4em] text-amber-100/85 mb-4 opacity-0">
-                Midnight • January 1st
+                Morning • January 1st
             </p>
-
             <h1 id="cinematicHeadline" class="font-serif-elegant font-bold text-4xl sm:text-6xl md:text-7xl tracking-wider leading-tight mb-2 select-none"></h1>
-
-            <div id="cinematicYear" class="font-serif-elegant font-bold text-5xl sm:text-7xl md:text-8xl select-none my-1">
-                2027
-            </div>
-
-            <p id="cinematicSubtitle" class="font-script text-3xl sm:text-5xl text-rose-100/95 mt-4 drop-shadow-[0_0_16px_rgba(232,165,152,0.55)] opacity-0">
+            <div id="cinematicYear" class="font-serif-elegant font-bold text-5xl sm:text-7xl md:text-8xl select-none my-1">2027</div>
+            <p id="cinematicSubtitle" class="font-script text-3xl sm:text-5xl text-rose-100/95 mt-4 opacity-0">
                 From December 22 to Forever — With You
             </p>
-
-            <button id="btnSkipReveal" type="button" class="mt-10 glass-btn px-6 py-2.5 rounded-full text-xs text-amber-100/95 hover:text-white tracking-widest uppercase cursor-pointer opacity-0 transition-opacity duration-500">
+            <button id="btnSkipReveal" type="button" class="mt-10 glass-btn px-6 py-2.5 rounded-full text-xs text-amber-100/95 tracking-widest uppercase cursor-pointer opacity-0 transition-opacity duration-500">
                 Enter Our Surprise ✨
             </button>
         </div>
     </div>
 
-    <!-- Discreet Top-Right Creator Controls (Hidden by default; shown in Creator Mode) -->
     <div id="creatorControlsBar" class="creator-only fixed top-4 right-4 z-40 flex flex-wrap justify-end items-center gap-2 max-w-[92vw]">
-        <button id="btnCustomize" type="button" class="glass-btn px-3 py-1.5 rounded-full text-xs text-amber-100/85 hover:text-amber-100 flex items-center gap-1.5 cursor-pointer shadow-lg">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        <button id="btnCustomize" type="button" class="glass-btn px-3 py-1.5 rounded-full text-xs text-amber-100/85 cursor-pointer shadow-lg">
             <span>Customize Message</span>
         </button>
-        <button id="btnPreviewToggle" type="button" class="glass-btn px-3 py-1.5 rounded-full text-xs text-rose-200/85 hover:text-rose-100 flex items-center gap-1.5 cursor-pointer shadow-lg">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <button id="btnPreviewToggle" type="button" class="glass-btn px-3 py-1.5 rounded-full text-xs text-rose-200/85 cursor-pointer shadow-lg">
             <span id="previewBtnLabel">Preview Unlock (Test)</span>
         </button>
     </div>
 
-    <!-- Secret Creator Mode Trigger (tap 3x quickly or press Ctrl+Shift+E) -->
     <button id="secret-creator-trigger" type="button" aria-label="Toggle creator mode" title="✦">✦</button>
 
-    <!-- Hidden File Inputs for Local Fallback Photo Selection -->
     <input type="file" id="soloPhotoInput" accept="image/*" class="hidden">
     <input type="file" id="galleryPhotoInput" accept="image/*" class="hidden">
 
-    <!-- MAIN CONTENT CONTAINER -->
     <main class="relative z-10 w-full max-w-2xl px-4 sm:px-5 py-16 flex flex-col items-center justify-center min-h-screen">
-
-        <!-- ================= STATE 1: PRE-MIDNIGHT LOCKED STATE ================= -->
         <section id="lockedView" class="view-section view-visible w-full flex flex-col items-center">
             <div class="glass-card animate-float rounded-3xl p-7 sm:p-12 w-full text-center relative overflow-hidden">
-                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-amber-200/50 to-transparent"></div>
-
-                <!-- Romantic Lock Icon -->
-                <div class="mx-auto mb-5 w-14 h-14 rounded-full bg-gradient-to-br from-rose-300/20 to-amber-200/10 border border-amber-200/25 flex items-center justify-center animate-glow">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                </div>
-
-                <!-- Subtitle Badge -->
                 <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-rose-200/80 mb-3 font-medium">
-                    Unlocking January 1, 2027 • 12:00 AM IST
+                    Unlocking January 1, 2027 • 7:00 AM IST
                 </p>
-
-                <!-- Teaser Headline (NO gift mention) -->
                 <h1 class="font-serif-elegant text-3xl sm:text-5xl font-semibold text-gold-gradient leading-tight mb-3">
                     Counting Down to 2027
                 </h1>
                 <p class="text-sm sm:text-base text-slate-300/85 font-light max-w-md mx-auto mb-8 leading-relaxed">
-                    My dear <span class="locked-her-name text-amber-100 font-medium">My Love</span>, since we met on <span class="text-rose-200 font-medium">December 22</span>, I've been holding onto every moment—something special unlocks right at midnight.
+                    My dear <span class="locked-her-name text-amber-100 font-medium">My Love</span>, since we met on <span class="text-rose-200 font-medium">December 22</span>, I've been holding onto every moment—something special unlocks at 7:00 AM.
                 </p>
 
-                <!-- Countdown Timer Grid -->
                 <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto mb-8">
-                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center justify-center">
-                        <span id="days" class="text-2xl sm:text-4xl font-semibold tracking-tight text-amber-100 tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-rose-200/70 mt-1">Days</span>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center">
+                        <span id="days" class="text-2xl sm:text-4xl font-semibold text-amber-100 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-rose-200/70 mt-1">Days</span>
                     </div>
-                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center justify-center">
-                        <span id="hours" class="text-2xl sm:text-4xl font-semibold tracking-tight text-amber-100 tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-rose-200/70 mt-1">Hours</span>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center">
+                        <span id="hours" class="text-2xl sm:text-4xl font-semibold text-amber-100 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-rose-200/70 mt-1">Hours</span>
                     </div>
-                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center justify-center">
-                        <span id="minutes" class="text-2xl sm:text-4xl font-semibold tracking-tight text-amber-100 tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-rose-200/70 mt-1">Mins</span>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center">
+                        <span id="minutes" class="text-2xl sm:text-4xl font-semibold text-amber-100 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-rose-200/70 mt-1">Mins</span>
                     </div>
-                    <div class="bg-white/[0.04] border border-rose-300/20 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center justify-center">
-                        <span id="seconds" class="text-2xl sm:text-4xl font-semibold tracking-tight text-rose-200 tabular-nums">00</span>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-rose-200/70 mt-1">Secs</span>
+                    <div class="bg-white/[0.04] border border-rose-300/20 rounded-2xl py-3.5 sm:py-5 px-2 flex flex-col items-center">
+                        <span id="seconds" class="text-2xl sm:text-4xl font-semibold text-rose-200 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-rose-200/70 mt-1">Secs</span>
                     </div>
                 </div>
 
-                <!-- Clean Romantic Pill Badge -->
                 <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-rose-200/[0.07] border border-amber-200/20 text-xs text-amber-100/90">
                     <span>✨</span>
                     <span class="font-serif-elegant italic">Something special unlocks at morning</span>
@@ -351,70 +252,38 @@
             </div>
         </section>
 
-
-        <!-- ================= STATE 2: MIDNIGHT REVEAL STATE ================= -->
         <section id="unlockedView" class="view-section view-hidden w-full flex flex-col items-center space-y-6">
-
-            <!-- Preview Mode Banner -->
-            <div id="previewBanner" class="hidden w-full flex items-center justify-between px-4 py-2 rounded-full bg-amber-200/10 border border-amber-200/25 text-xs text-amber-100 backdrop-blur-md">
+            <div id="previewBanner" class="hidden w-full flex items-center justify-between px-4 py-2 rounded-full bg-amber-200/10 border border-amber-200/25 text-xs text-amber-100">
                 <span>✨ Preview Mode Active</span>
-                <button id="btnBackToCountdown" type="button" class="underline hover:text-white cursor-pointer font-medium">Back to Countdown</button>
+                <button id="btnBackToCountdown" type="button" class="underline cursor-pointer font-medium">Back to Countdown</button>
             </div>
 
-            <!-- Replay Reveal & Fireworks Button -->
             <div class="w-full flex justify-end">
-                <button id="btnReplayReveal" type="button" class="glass-btn px-4 py-1.5 rounded-full text-xs text-amber-100/90 hover:text-white flex items-center gap-1.5 cursor-pointer shadow-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-rose-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
-                    <span>Replay Reveal &amp; Fireworks</span>
+                <button id="btnReplayReveal" type="button" class="glass-btn px-4 py-1.5 rounded-full text-xs text-amber-100/90 cursor-pointer shadow-lg">
+                    Replay Reveal &amp; Fireworks
                 </button>
             </div>
 
-            <!-- 1. HER SOLO AESTHETIC SPOTLIGHT -->
             <div class="glass-card rounded-3xl p-6 sm:p-8 w-full text-center relative overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-b from-purple-400/[0.07] via-transparent to-rose-300/[0.06] pointer-events-none"></div>
                 <p class="text-[11px] uppercase tracking-[0.28em] text-purple-200/85 mb-2">My Favorite View</p>
                 <h2 class="font-script text-4xl sm:text-5xl text-gold-gradient mb-5">The Girl Who Has My Heart</h2>
-
                 <div class="relative mx-auto w-60 sm:w-72 rounded-3xl p-2 bg-gradient-to-br from-purple-300/35 via-rose-200/25 to-amber-200/35 animate-glow">
                     <div class="relative rounded-[1.25rem] overflow-hidden aspect-[3/4] bg-[#160f29]">
-                        <img id="soloSpotlightImg" src="1001331858.png" alt="My favorite portrait of you" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
-                        <!-- Graceful Fallback Overlay if image not found in same folder -->
-                        <div id="soloFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-purple-900/80 to-[#140e24]/95">
+                        <img id="soloSpotlightImg" src="her.jpg" alt="My favorite portrait of you" class="w-full h-full object-cover">
+                        <div id="soloFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-[#140e24]/95">
                             <span class="text-3xl mb-2">🦋</span>
-                            <p class="text-xs text-amber-100/90 font-medium mb-3">Place <code class="text-rose-200">her.jpg</code> in this folder or select it below</p>
+                            <p class="text-xs text-amber-100/90 mb-3">Place <code class="text-rose-200">her.jpg</code> in the repo root</p>
                             <button type="button" id="btnPickSoloFallback" class="creator-only glass-btn px-3.5 py-1.5 rounded-full text-[11px] text-amber-100 cursor-pointer">Select Solo Photo</button>
                         </div>
                     </div>
                 </div>
-                <p class="font-serif-elegant italic text-xs sm:text-sm text-slate-300/80 mt-4">
-                    "Even the butterflies and the sky knew how beautiful you are."
-                </p>
             </div>
 
-            <!-- 2. MAIN GREETING & LOVE LETTER CARD -->
-            <div class="glass-card rounded-3xl p-7 sm:p-11 w-full text-center relative overflow-hidden">
-                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-amber-200/60 to-transparent"></div>
-
-                <p class="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-rose-200/90 mb-2">
-                    It's Midnight • 2027
-                </p>
-
-                <h1 class="font-script text-5xl sm:text-7xl text-gold-gradient leading-snug mb-1">
-                    Happy New Year,
-                </h1>
-                <h2 class="font-serif-elegant text-3xl sm:text-4xl font-semibold text-amber-50 mb-6">
-                    <span id="displayHerName">My Love</span>! ✨
-                </h2>
-
-                <!-- Decorative Divider -->
-                <div class="flex items-center justify-center gap-3 mb-7">
-                    <span class="w-12 h-px bg-gradient-to-r from-transparent to-rose-200/40"></span>
-                    <svg class="w-4 h-4 text-rose-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    <span class="w-12 h-px bg-gradient-to-l from-transparent to-rose-200/40"></span>
-                </div>
-
-                <!-- Love Letter Box -->
-                <div class="bg-white/[0.03] border border-amber-100/15 rounded-2xl p-6 sm:p-8 text-left relative">
+            <div class="glass-card rounded-3xl p-7 sm:p-11 w-full text-center">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-rose-200/90 mb-2">Happy New Year • 2027</p>
+                <h1 class="font-script text-5xl sm:text-7xl text-gold-gradient leading-snug mb-1">Happy New Year,</h1>
+                <h2 class="font-serif-elegant text-3xl sm:text-4xl font-semibold text-amber-50 mb-6"><span id="displayHerName">My Love</span>! ✨</h2>
+                <div class="bg-white/[0.03] border border-amber-100/15 rounded-2xl p-6 sm:p-8 text-left">
                     <p id="displayMessage" class="font-serif-elegant text-base sm:text-lg text-slate-100/95 leading-relaxed whitespace-pre-line"></p>
                     <div class="mt-6 pt-4 border-t border-white/10 text-right">
                         <p class="text-xs uppercase tracking-widest text-rose-200/70 mb-1">Forever yours,</p>
@@ -423,978 +292,446 @@
                 </div>
             </div>
 
-            <!-- 3. "OUR ONLY MEETING — DECEMBER 22" POLAROID GALLERY -->
-            <div class="glass-card rounded-3xl p-6 sm:p-8 w-full text-center relative overflow-hidden">
-                <p class="text-[11px] uppercase tracking-[0.28em] text-rose-200/80 mb-2">One Unforgettable Day</p>
-                <h3 class="font-serif-elegant text-2xl sm:text-3xl text-gold-gradient font-semibold mb-2">Our Only Meeting — December 22</h3>
-                <p class="text-xs sm:text-sm text-slate-300/80 font-light max-w-md mx-auto mb-7">
-                    Even across all the miles between us, that single day in December felt like a lifetime of happiness.
-                </p>
-
-                <!-- 5 Unique Polaroids Grid -->
-                <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
-                    <!-- Rendered dynamically by JS -->
-                </div>
-            </div>
-
-            <!-- 4. INTERACTIVE "REASONS I LOVE YOU" CAROUSEL -->
             <div class="glass-card rounded-3xl p-6 sm:p-8 w-full text-center">
-                <p class="text-[11px] uppercase tracking-[0.25em] text-amber-200/80 mb-2">Little Notes For You</p>
+                <p class="text-[11px] uppercase tracking-[0.28em] text-rose-200/80 mb-2">One Unforgettable Day</p>
+                <h3 class="font-serif-elegant text-2xl sm:text-3xl text-gold-gradient font-semibold mb-6">Our Only Meeting — December 22</h3>
+                <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left"></div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 w-full text-center">
                 <h3 class="font-serif-elegant text-xl sm:text-2xl text-white mb-5">Reasons I Love You</h3>
-
-                <div id="noteCard" class="min-h-[125px] flex flex-col items-center justify-center bg-gradient-to-br from-rose-300/[0.08] to-amber-200/[0.04] border border-rose-200/20 rounded-2xl p-5 sm:p-6 mb-5 transition-all duration-300 cursor-pointer" title="Tap for next note">
+                <div id="noteCard" class="min-h-[120px] flex flex-col items-center justify-center bg-white/[0.04] border border-rose-200/20 rounded-2xl p-5 mb-5 cursor-pointer">
                     <span id="noteCounter" class="text-[10px] tracking-widest uppercase text-rose-200/70 mb-2">Note 1 of 6</span>
-                    <p id="noteText" class="font-serif-elegant italic text-base sm:text-lg text-amber-50 leading-relaxed max-w-md"></p>
+                    <p id="noteText" class="font-serif-elegant italic text-base sm:text-lg text-amber-50"></p>
                 </div>
-
                 <div class="flex items-center justify-center gap-3">
-                    <button id="prevNote" type="button" class="glass-btn w-10 h-10 rounded-full flex items-center justify-center text-amber-100 cursor-pointer" aria-label="Previous note">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-                    </button>
+                    <button id="prevNote" type="button" class="glass-btn w-10 h-10 rounded-full text-amber-100 cursor-pointer">‹</button>
                     <div id="noteDots" class="flex items-center gap-1.5 px-2"></div>
-                    <button id="nextNote" type="button" class="glass-btn w-10 h-10 rounded-full flex items-center justify-center text-amber-100 cursor-pointer" aria-label="Next note">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-                    </button>
+                    <button id="nextNote" type="button" class="glass-btn w-10 h-10 rounded-full text-amber-100 cursor-pointer">›</button>
                 </div>
             </div>
 
-            <!-- 5. THE SECRET REVEAL BOX -->
-            <div id="secretSectionCard" class="glass-card rounded-3xl p-7 sm:p-10 w-full text-center relative overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-b from-amber-200/[0.05] via-transparent to-rose-300/[0.06] pointer-events-none"></div>
-
-                <p class="text-[11px] uppercase tracking-[0.3em] text-amber-200/85 mb-2">Before You Close This...</p>
+            <div class="glass-card rounded-3xl p-7 sm:p-10 w-full text-center">
                 <h3 class="font-serif-elegant text-2xl sm:text-3xl text-gold-gradient font-semibold mb-4">I have a secret to tell you...</h3>
-
-                <!-- Secret Button / Card -->
-                <div class="secret-envelope-wrap">
-                    <button id="secretRevealBtn" type="button" class="glass-btn animate-glow mx-auto px-7 py-4 rounded-2xl border border-amber-200/35 bg-gradient-to-r from-rose-300/15 via-amber-200/15 to-rose-300/15 text-amber-50 hover:text-white flex items-center justify-center gap-3 cursor-pointer shadow-xl">
-                        <svg id="secretIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                            <polyline points="3 7 12 13 21 7"></polyline>
-                        </svg>
-                        <span id="secretBtnLabel" class="text-xs sm:text-sm uppercase tracking-[0.22em] font-medium">Tap to open</span>
-                    </button>
-                </div>
-
-                <!-- Revealed Heartfelt Secret Note -->
+                <button id="secretRevealBtn" type="button" class="glass-btn animate-glow mx-auto px-7 py-4 rounded-2xl text-amber-50 text-xs sm:text-sm uppercase tracking-[0.22em] cursor-pointer">
+                    <span id="secretBtnLabel">Tap to open</span>
+                </button>
                 <div id="secretNotePanel" class="secret-note-panel max-h-0 opacity-0 overflow-hidden transform translate-y-4">
-                    <div class="mt-6 bg-white/[0.045] border border-amber-200/25 rounded-2xl p-6 sm:p-8 max-w-lg mx-auto text-center shadow-inner">
-                        <p class="font-serif-elegant text-base sm:text-lg text-slate-100/95 leading-relaxed">
-                            You probably thought I opened the gift you gave me on December 22 the moment I got home...
-                        </p>
-                        <p class="font-script text-4xl sm:text-5xl text-gold-gradient my-4">
-                            I didn't.
-                        </p>
-                        <p class="font-serif-elegant italic text-base sm:text-lg text-amber-50/95 leading-relaxed">
-                            I've kept it sealed this whole time because I wanted to save it and unbox it right now—for the New Year. ✨
-                        </p>
+                    <div class="mt-6 bg-white/[0.045] border border-amber-200/25 rounded-2xl p-6 sm:p-8 max-w-lg mx-auto">
+                        <p class="font-serif-elegant text-base sm:text-lg text-slate-100/95">You probably thought I opened the gift you gave me on December 22 the moment I got home...</p>
+                        <p class="font-script text-4xl sm:text-5xl text-gold-gradient my-4">I didn't.</p>
+                        <p class="font-serif-elegant italic text-base sm:text-lg text-amber-50/95">I've kept it sealed this whole time because I wanted to save it and unbox it right now—for the New Year. ✨</p>
                     </div>
                 </div>
             </div>
-
         </section>
     </main>
 
-    <!-- ================= CUSTOMIZE MESSAGE & PHOTO MODAL ================= -->
     <div id="customizeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="glass-card bg-[#140e24]/95 rounded-3xl w-full max-w-lg p-6 sm:p-8 border border-amber-200/20 shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto" id="modalContent">
+        <div class="glass-card bg-[#140e24]/95 rounded-3xl w-full max-w-lg p-6 sm:p-8 border border-amber-200/20 max-h-[90vh] overflow-y-auto" id="modalContent">
             <div class="flex items-center justify-between mb-5">
-                <div>
-                    <h3 class="font-serif-elegant text-2xl text-gold-gradient font-semibold">Customize Your Surprise</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Saved automatically in your browser.</p>
-                </div>
-                <button id="closeModal" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 cursor-pointer">✕</button>
+                <h3 class="font-serif-elegant text-2xl text-gold-gradient font-semibold">Customize Your Surprise</h3>
+                <button id="closeModal" type="button" class="w-8 h-8 rounded-full bg-white/5 text-slate-300 cursor-pointer">✕</button>
             </div>
-
             <form id="customizeForm" class="space-y-4">
-                <div>
-                    <label for="inputHerName" class="block text-xs uppercase tracking-wider text-rose-200/80 mb-1.5">Her Name</label>
-                    <input type="text" id="inputHerName" required placeholder="e.g., My Love"
-                        class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-200/60 transition">
-                </div>
-
-                <div>
-                    <label for="inputMessage" class="block text-xs uppercase tracking-wider text-rose-200/80 mb-1.5">Your New Year's Love Letter</label>
-                    <textarea id="inputMessage" rows="5" required placeholder="Write something heartfelt..."
-                        class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-200/60 transition resize-none leading-relaxed"></textarea>
-                </div>
-
-                <div>
-                    <label for="inputHisName" class="block text-xs uppercase tracking-wider text-rose-200/80 mb-1.5">Your Name (Sign-off)</label>
-                    <input type="text" id="inputHisName" required placeholder="e.g., Yours Always"
-                        class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-200/60 transition">
-                </div>
-
-                <!-- Fallback Photo Uploaders inside Modal -->
-                <div class="pt-3 border-t border-white/10 space-y-2.5">
-                    <p class="text-xs uppercase tracking-wider text-rose-200/80">Photo Fallbacks (Optional)</p>
-                    <p class="text-[11px] text-slate-400">By default, this page loads your local image filenames directly. If you open it in another folder or browser, you can pick them here:</p>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" id="btnModalPickSolo" class="glass-btn px-3.5 py-2 rounded-xl text-xs text-purple-100 cursor-pointer">
-                            Pick Solo Photo (1001331858.png)
-                        </button>
-                        <button type="button" id="btnModalResetPhotos" class="glass-btn px-3.5 py-2 rounded-xl text-xs text-slate-300 cursor-pointer">
-                            Reset Custom Photos
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-3">
-                    <button type="button" id="cancelModal" class="px-4 py-2 rounded-xl text-xs text-slate-300 hover:text-white cursor-pointer">Cancel</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-rose-300 to-amber-200 text-[#140e24] hover:opacity-90 transition cursor-pointer shadow-lg">
-                        Save &amp; Apply
-                    </button>
+                <input type="text" id="inputHerName" required placeholder="Her Name" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm">
+                <textarea id="inputMessage" rows="5" required placeholder="Your New Year's Love Letter" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm"></textarea>
+                <input type="text" id="inputHisName" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm">
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="resetDefaults" class="glass-btn px-4 py-2 rounded-xl text-xs text-slate-300 cursor-pointer">Reset</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-rose-400 to-amber-300 text-slate-950 cursor-pointer">Save</button>
                 </div>
             </form>
         </div>
     </div>
-
-    <!-- Subtle Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-amber-100/95 text-[#140e24] text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
-        Saved! ✨
-    </div>
-
     <script>
-        /* =========================================================
-         * 1. DEFAULT CONTENT, PHOTOS & LOCALSTORAGE STATE
-         * ========================================================= */
-        const STORAGE_KEY = 'ny_2027_surprise_msg_v2';
-        const CAPTIONS_KEY = 'ny_2027_polaroid_captions_v2';
-        const CUSTOM_SOLO_KEY = 'ny_2027_custom_solo_v2';
-        const CUSTOM_GALLERY_KEY = 'ny_2027_custom_gallery_v2';
+        (function () {
+            const STORAGE_KEY = 'ny2027_surprise_config_v1';
+            const TARGET_ISO = '2027-01-01T07:00:00+05:30';
+            const TARGET_TIME = new Date(TARGET_ISO).getTime();
 
-        const DEFAULT_DATA = {
-            herName: 'My Love',
-            hisName: 'Yours Always',
-            message: `As the clock strikes midnight and 2027 begins, my mind goes straight back to December 22—the one day all the miles between us finally disappeared and I got to be right next to you.\n\nLong distance isn't always easy, but every late-night call, every laugh, and every photo we took that day makes it completely worth it. You turned one ordinary December day into my favorite memory of the entire year.\n\nHere's to closing the distance, seeing your smile in person again, and making a thousand more memories together in 2027.\n\nI love you more than words can ever say.`
-        };
-
-        const DEFAULT_PHOTOS = [
-            { filename: '1001330101.jpg', caption: 'December 22 — The day the miles disappeared' },
-            { filename: '1001330093.jpg', caption: 'Right where I belong' },
-            { filename: '1001330094.jpg', caption: 'That smile I waited so long to see' },
-            { filename: '1001330082.jpg', caption: 'My favorite memory of 2026' },
-            { filename: '1001330081.jpg', caption: 'Counting down to our next meeting' }
-        ];
-
-        const LOVE_NOTES = [
-            "December 22 — the day I finally got to see your smile in person.",
-            "Every late-night conversation where the distance disappears and hours feel like minutes.",
-            "The way your eyes light up when you're happy—it's honestly my favorite thing.",
-            "Your laugh—it's my favorite sound in the entire world.",
-            "The calm, warm feeling I get just knowing you're in my life.",
-            "Every single memory we made on Dec 22, and every time we'll meet in 2027."
-        ];
-
-        let userData = loadJSON(STORAGE_KEY, DEFAULT_DATA);
-        let savedCaptions = loadJSON(CAPTIONS_KEY, {});
-        let customGalleryMap = loadJSON(CUSTOM_GALLERY_KEY, {});
-        let customSoloSrc = '';
-        try { customSoloSrc = localStorage.getItem(CUSTOM_SOLO_KEY) || ''; } catch (e) {}
-
-        let isPreviewMode = false;
-        let isMidnightReached = false;
-        let currentNoteIndex = 0;
-        let isSecretOpened = false;
-        let activeGalleryTargetFile = null;
-
-        function loadJSON(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? { ...fallback, ...JSON.parse(raw) } : (Array.isArray(fallback) ? [...fallback] : { ...fallback });
-            } catch (e) {
-                return Array.isArray(fallback) ? [...fallback] : { ...fallback };
-            }
-        }
-
-        function saveJSON(key, val) {
-            try {
-                localStorage.setItem(key, JSON.stringify(val));
-            } catch (e) {
-                showToast('Browser storage full — try a smaller image');
-            }
-        }
-
-        function renderPersonalization() {
-            document.querySelectorAll('.locked-her-name').forEach(el => el.textContent = userData.herName);
-            document.getElementById('displayHerName').textContent = userData.herName;
-            document.getElementById('displayMessage').textContent = userData.message;
-            document.getElementById('displayHisName').textContent = userData.hisName;
-        }
-
-        /* =========================================================
-         * 2. SOLO SPOTLIGHT & DECEMBER 22 POLAROID GALLERY
-         * ========================================================= */
-        function setupSoloSpotlight() {
-            const img = document.getElementById('soloSpotlightImg');
-            const fallback = document.getElementById('soloFallback');
-
-            img.onerror = () => {
-                fallback.classList.remove('hidden');
-            };
-            img.onload = () => {
-                fallback.classList.add('hidden');
+            const DEFAULT_CONFIG = {
+                herName: 'My Love',
+                hisName: 'Yours Always',
+                message:
+                    'Since the day we met on December 22, every ordinary moment has felt softer, brighter, and impossible to forget. Walking into 2027 with you in my heart feels like the best beginning I could ever ask for.',
+                notes: [
+                    'The way you made December 22 feel like a lifetime in a single day.',
+                    'How effortlessly you turn quiet moments into my favorite memories.',
+                    'Your kindness, your voice, and the calm you bring into my world.',
+                    'Every mile between us only proves how much you matter.',
+                    'The little expressions you do without even realizing it.',
+                    'Knowing that this is only the start of our story.'
+                ],
+                photos: [
+                    { src: '1stphoto.jpg', caption: 'Frame 01 • Dec 22', note: 'The first spark of that afternoon.', rotate: '-2.5deg' },
+                    { src: '2ndphoto.jpg', caption: 'Frame 02 • Dec 22', note: 'Laughing like time had paused.', rotate: '2deg' },
+                    { src: '3rdphoto.jpg', caption: 'Frame 03 • Dec 22', note: 'Side by side, right where I belonged.', rotate: '-1.5deg' },
+                    { src: '4rthphoto.jpg', caption: 'Frame 04 • Dec 22', note: 'A memory I kept replaying all night.', rotate: '2.5deg' },
+                    { src: '5thphoto.jpg', caption: 'Frame 05 • Dec 22', note: 'Holding onto the last seconds of the day.', rotate: '-2deg' }
+                ]
             };
 
-            img.src = customSoloSrc || '1001331858.png';
-        }
-
-        function renderPhotoGallery() {
-            const grid = document.getElementById('photoGalleryGrid');
-            grid.innerHTML = '';
-
-            DEFAULT_PHOTOS.forEach((item, idx) => {
-                const tilts = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-1', '-rotate-1'];
-                const tilt = tilts[idx % tilts.length];
-                const isLastOdd = (DEFAULT_PHOTOS.length % 2 === 1 && idx === DEFAULT_PHOTOS.length - 1);
-
-                const card = document.createElement('div');
-                card.className = `polaroid-card rounded-2xl p-3 pb-4 ${tilt} relative ${isLastOdd ? 'sm:col-span-2 sm:w-2/3 sm:mx-auto' : ''}`;
-
-                const imgWrap = document.createElement('div');
-                imgWrap.className = 'w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#140e24] relative';
-
-                const img = document.createElement('img');
-                img.src = customGalleryMap[item.filename] || item.filename;
-                img.alt = item.caption;
-                img.className = 'w-full h-full object-cover';
-
-                const fallbackOverlay = document.createElement('div');
-                fallbackOverlay.className = 'hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-purple-900/70 to-[#140e24]/95';
-                fallbackOverlay.innerHTML = `
-                    <span class="text-2xl mb-1.5">📸</span>
-                    <p class="text-[11px] text-amber-100/85 mb-2.5">Missing <code class="text-rose-200">${item.filename}</code></p>
-                `;
-                const pickBtn = document.createElement('button');
-                pickBtn.type = 'button';
-                pickBtn.className = 'creator-only glass-btn px-3 py-1 rounded-full text-[11px] text-amber-100 cursor-pointer';
-                pickBtn.textContent = 'Select Photo';
-                pickBtn.addEventListener('click', () => {
-                    activeGalleryTargetFile = item.filename;
-                    document.getElementById('galleryPhotoInput').click();
-                });
-                fallbackOverlay.appendChild(pickBtn);
-
-                img.onerror = () => fallbackOverlay.classList.remove('hidden');
-                img.onload = () => fallbackOverlay.classList.add('hidden');
-
-                imgWrap.appendChild(img);
-                imgWrap.appendChild(fallbackOverlay);
-
-                const captionInput = document.createElement('input');
-                captionInput.type = 'text';
-                captionInput.value = savedCaptions[item.filename] !== undefined ? savedCaptions[item.filename] : item.caption;
-                captionInput.placeholder = 'Write a caption...';
-                captionInput.className = 'w-full bg-transparent border-none text-center font-serif-elegant italic text-xs sm:text-sm text-amber-50/90 mt-3 focus:outline-none focus:ring-1 focus:ring-amber-200/30 rounded-lg px-2 py-1';
-                captionInput.addEventListener('change', (e) => {
-                    savedCaptions[item.filename] = e.target.value.trim();
-                    saveJSON(CAPTIONS_KEY, savedCaptions);
-                });
-
-                card.appendChild(imgWrap);
-                card.appendChild(captionInput);
-                grid.appendChild(card);
-            });
-        }
-
-        // Fallback File Pickers
-        document.getElementById('btnPickSoloFallback').addEventListener('click', () => document.getElementById('soloPhotoInput').click());
-        document.getElementById('btnModalPickSolo').addEventListener('click', () => document.getElementById('soloPhotoInput').click());
-
-        document.getElementById('soloPhotoInput').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                customSoloSrc = ev.target.result;
-                try { localStorage.setItem(CUSTOM_SOLO_KEY, customSoloSrc); } catch (err) {}
-                setupSoloSpotlight();
-                showToast('Solo portrait updated! 🦋');
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        });
-
-        document.getElementById('galleryPhotoInput').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file || !activeGalleryTargetFile) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                customGalleryMap[activeGalleryTargetFile] = ev.target.result;
-                saveJSON(CUSTOM_GALLERY_KEY, customGalleryMap);
-                renderPhotoGallery();
-                showToast('Photo updated! 📸');
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        });
-
-        document.getElementById('btnModalResetPhotos').addEventListener('click', () => {
-            customSoloSrc = '';
-            customGalleryMap = {};
-            try {
-                localStorage.removeItem(CUSTOM_SOLO_KEY);
-                localStorage.removeItem(CUSTOM_GALLERY_KEY);
-            } catch (err) {}
-            setupSoloSpotlight();
-            renderPhotoGallery();
-            showToast('Reset to local image filenames ✨');
-        });
-
-        /* =========================================================
-         * 3. THE SECRET REVEAL BOX LOGIC
-         * ========================================================= */
-        document.getElementById('secretRevealBtn').addEventListener('click', () => {
-            const card = document.getElementById('secretSectionCard');
-            const panel = document.getElementById('secretNotePanel');
-            const label = document.getElementById('secretBtnLabel');
-            const btn = document.getElementById('secretRevealBtn');
-
-            if (!isSecretOpened) {
-                isSecretOpened = true;
-                card.classList.add('secret-opened');
-                btn.classList.remove('animate-glow');
-                label.textContent = 'Secret Revealed ✨';
-
-                panel.classList.remove('max-h-0', 'opacity-0', 'translate-y-4');
-                panel.classList.add('max-h-[400px]', 'opacity-100', 'translate-y-0');
-
-                const rect = btn.getBoundingClientRect();
-                createGoldenSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
-                for (let i = 0; i < 6; i++) spawnHeart();
-            } else {
-                const rect = btn.getBoundingClientRect();
-                createGoldenSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
-            }
-        });
-
-        /* =========================================================
-         * 4. COUNTDOWN TIMER (January 1, 2027 12:00:00 AM IST)
-         * ========================================================= */
-        const TARGET_DATE = new Date('2027-01-01T00:00:00+05:30').getTime();
-
-        function pad(n) {
-            return String(Math.max(0, n)).padStart(2, '0');
-        }
-
-        function updateTimer() {
-            const now = Date.now();
-            const diff = TARGET_DATE - now;
-
-            if (diff <= 0) {
-                document.getElementById('days').textContent = '00';
-                document.getElementById('hours').textContent = '00';
-                document.getElementById('minutes').textContent = '00';
-                document.getElementById('seconds').textContent = '00';
-                if (!isMidnightReached) {
-                    isMidnightReached = true;
-                    isPreviewMode = false;
-                    showUnlockedView();
+            function loadConfig() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return structuredClone(DEFAULT_CONFIG);
+                    const parsed = JSON.parse(raw);
+                    return {
+                        herName: parsed.herName || DEFAULT_CONFIG.herName,
+                        hisName: parsed.hisName || DEFAULT_CONFIG.hisName,
+                        message: parsed.message || DEFAULT_CONFIG.message,
+                        notes: Array.isArray(parsed.notes) && parsed.notes.length ? parsed.notes : DEFAULT_CONFIG.notes.slice(),
+                        photos: DEFAULT_CONFIG.photos.map((def, i) => ({
+                            ...def,
+                            src: (parsed.photos && parsed.photos[i] && parsed.photos[i].src) || def.src
+                        }))
+                    };
+                } catch (_) {
+                    return structuredClone(DEFAULT_CONFIG);
                 }
-                return;
             }
 
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / (1000 * 60)) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
+            let config = loadConfig();
+            let previewUnlocked = false;
+            let revealPlayed = false;
+            let noteIndex = 0;
+            let secretOpen = false;
+            let activeGalleryPickIndex = null;
 
-            document.getElementById('days').textContent = pad(days);
-            document.getElementById('hours').textContent = pad(hours);
-            document.getElementById('minutes').textContent = pad(minutes);
-            document.getElementById('seconds').textContent = pad(seconds);
-        }
-
-        /* =========================================================
-         * 5. VIEW SWITCHING & CINEMATIC REVEAL OVERLAY
-         * ========================================================= */
-        const lockedView = document.getElementById('lockedView');
-        const unlockedView = document.getElementById('unlockedView');
-        const previewBanner = document.getElementById('previewBanner');
-        const previewBtnLabel = document.getElementById('previewBtnLabel');
-
-        let celebrationActive = false;
-        let cinematicAutoCloseTimer = null;
-
-        function triggerCinematicReveal() {
+            const lockedView = document.getElementById('lockedView');
+            const unlockedView = document.getElementById('unlockedView');
+            const previewBanner = document.getElementById('previewBanner');
+            const previewBtnLabel = document.getElementById('previewBtnLabel');
             const overlay = document.getElementById('cinematicRevealOverlay');
             const headlineEl = document.getElementById('cinematicHeadline');
-            const yearEl = document.getElementById('cinematicYear');
-            const subtitleEl = document.getElementById('cinematicSubtitle');
             const topTagEl = document.getElementById('revealTopTag');
+            const subtitleEl = document.getElementById('cinematicSubtitle');
             const skipBtn = document.getElementById('btnSkipReveal');
-            const flareContainer = document.getElementById('sweepFlareContainer');
 
-            if (cinematicAutoCloseTimer) clearTimeout(cinematicAutoCloseTimer);
+            function applyConfigToDOM() {
+                document.querySelectorAll('.locked-her-name').forEach(el => (el.textContent = config.herName));
+                document.getElementById('displayHerName').textContent = config.herName;
+                document.getElementById('displayHisName').textContent = config.hisName;
+                document.getElementById('displayMessage').textContent = config.message;
+                renderGallery();
+                renderNote();
+            }
 
-            headlineEl.innerHTML = '';
-            yearEl.classList.remove('animate-year-pop');
-            subtitleEl.classList.remove('animate-subtitle-fade');
-            topTagEl.classList.remove('animate-subtitle-fade');
-            skipBtn.style.opacity = '0';
-            flareContainer.innerHTML = '';
+            function renderGallery() {
+                const grid = document.getElementById('photoGalleryGrid');
+                grid.innerHTML = '';
+                config.photos.forEach((photo, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'polaroid-card rounded-2xl p-3 flex flex-col';
+                    card.style.transform = `rotate(${photo.rotate || '0deg'})`;
+                    card.innerHTML = `
+                        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#160f29] mb-3">
+                            <img src="${photo.src}" alt="${photo.caption}" class="w-full h-full object-cover" loading="lazy">
+                            <div class="photo-fallback hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-[#140e24]/95">
+                                <span class="text-2xl mb-1">📷</span>
+                                <p class="text-[11px] text-amber-100/90 mb-2">Missing <code class="text-rose-200">${photo.src}</code></p>
+                                <button type="button" data-pick-idx="${idx}" class="creator-only glass-btn px-3 py-1 rounded-full text-[10px] text-amber-100 cursor-pointer">Pick Photo</button>
+                            </div>
+                        </div>
+                        <div class="px-1">
+                            <p class="text-[10px] uppercase tracking-widest text-rose-200/75">${photo.caption}</p>
+                            <p class="font-serif-elegant italic text-sm text-amber-50/95 mt-0.5">${photo.note}</p>
+                        </div>
+                    `;
+                    const img = card.querySelector('img');
+                    const fallback = card.querySelector('.photo-fallback');
+                    img.addEventListener('error', () => {
+                        img.classList.add('hidden');
+                        fallback.classList.remove('hidden');
+                        fallback.classList.add('flex');
+                    });
+                    const pickBtn = card.querySelector('[data-pick-idx]');
+                    if (pickBtn) {
+                        pickBtn.addEventListener('click', () => {
+                            activeGalleryPickIndex = idx;
+                            document.getElementById('galleryPhotoInput').click();
+                        });
+                    }
+                    grid.appendChild(card);
+                });
+            }
 
-            overlay.classList.remove('overlay-hidden');
-            overlay.classList.add('overlay-visible');
+            const soloImg = document.getElementById('soloSpotlightImg');
+            const soloFallback = document.getElementById('soloFallback');
+            soloImg.addEventListener('error', () => {
+                soloImg.classList.add('hidden');
+                soloFallback.classList.remove('hidden');
+            });
 
-            const flare = document.createElement('div');
-            flare.className = 'light-sweep-bar';
-            flareContainer.appendChild(flare);
+            document.getElementById('btnPickSoloFallback').addEventListener('click', () => {
+                document.getElementById('soloPhotoInput').click();
+            });
+            document.getElementById('soloPhotoInput').addEventListener('change', e => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                soloImg.src = URL.createObjectURL(file);
+                soloImg.classList.remove('hidden');
+                soloFallback.classList.add('hidden');
+            });
+            document.getElementById('galleryPhotoInput').addEventListener('change', e => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || activeGalleryPickIndex === null) return;
+                config.photos[activeGalleryPickIndex].src = URL.createObjectURL(file);
+                renderGallery();
+                activeGalleryPickIndex = null;
+            });
 
-            void topTagEl.offsetWidth;
-            topTagEl.style.animationDelay = '0.1s';
-            topTagEl.classList.add('animate-subtitle-fade');
+            function renderNote() {
+                const notes = config.notes;
+                noteIndex = ((noteIndex % notes.length) + notes.length) % notes.length;
+                document.getElementById('noteCounter').textContent = `Note ${noteIndex + 1} of ${notes.length}`;
+                document.getElementById('noteText').textContent = `“${notes[noteIndex]}”`;
+                const dots = document.getElementById('noteDots');
+                dots.innerHTML = '';
+                notes.forEach((_, i) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${i === noteIndex ? 'w-5 bg-amber-200' : 'w-1.5 bg-white/25'}`;
+                    dot.addEventListener('click', () => { noteIndex = i; renderNote(); });
+                    dots.appendChild(dot);
+                });
+            }
 
-            const phrase = 'HAPPY NEW YEAR';
-            phrase.split('').forEach((char, idx) => {
-                if (char === ' ') {
-                    const sp = document.createElement('span');
-                    sp.className = 'reveal-space';
-                    headlineEl.appendChild(sp);
+            document.getElementById('prevNote').addEventListener('click', () => { noteIndex--; renderNote(); });
+            document.getElementById('nextNote').addEventListener('click', () => { noteIndex++; renderNote(); });
+            document.getElementById('noteCard').addEventListener('click', () => { noteIndex++; renderNote(); });
+
+            document.getElementById('secretRevealBtn').addEventListener('click', () => {
+                secretOpen = !secretOpen;
+                const panel = document.getElementById('secretNotePanel');
+                const label = document.getElementById('secretBtnLabel');
+                if (secretOpen) {
+                    panel.style.maxHeight = '420px';
+                    panel.classList.remove('opacity-0', 'translate-y-4');
+                    panel.classList.add('opacity-100', 'translate-y-0');
+                    label.textContent = 'Hide secret';
                 } else {
+                    panel.style.maxHeight = '0px';
+                    panel.classList.add('opacity-0', 'translate-y-4');
+                    panel.classList.remove('opacity-100', 'translate-y-0');
+                    label.textContent = 'Tap to open';
+                }
+            });
+
+            function playCinematicReveal() {
+                overlay.classList.remove('overlay-hidden');
+                overlay.classList.add('overlay-visible');
+                headlineEl.innerHTML = '';
+                topTagEl.classList.add('opacity-0');
+                subtitleEl.classList.add('opacity-0');
+                skipBtn.classList.add('opacity-0');
+
+                setTimeout(() => topTagEl.classList.remove('opacity-0'), 150);
+
+                const text = 'HAPPY NEW YEAR';
+                [...text].forEach((ch, i) => {
+                    if (ch === ' ') {
+                        const sp = document.createElement('span');
+                        sp.className = 'reveal-space';
+                        headlineEl.appendChild(sp);
+                        return;
+                    }
                     const span = document.createElement('span');
                     span.className = 'reveal-letter';
-                    span.textContent = char;
-                    span.style.animationDelay = `${0.2 + idx * 0.08}s, ${0.2 + idx * 0.05}s`;
+                    span.textContent = ch;
+                    span.style.animationDelay = `${i * 0.055}s, 0s`;
                     headlineEl.appendChild(span);
-                }
-            });
-
-            void yearEl.offsetWidth;
-            yearEl.style.animationDelay = '1.35s, 1.35s';
-            yearEl.classList.add('animate-year-pop');
-
-            void subtitleEl.offsetWidth;
-            subtitleEl.style.animationDelay = '2.05s';
-            subtitleEl.classList.add('animate-subtitle-fade');
-
-            setTimeout(() => { skipBtn.style.opacity = '1'; }, 1400);
-            launchGrandFinale();
-
-            cinematicAutoCloseTimer = setTimeout(() => {
-                closeCinematicOverlay();
-            }, 6400);
-        }
-
-        function closeCinematicOverlay() {
-            const overlay = document.getElementById('cinematicRevealOverlay');
-            overlay.classList.remove('overlay-visible');
-            overlay.classList.add('overlay-hidden');
-            if (cinematicAutoCloseTimer) {
-                clearTimeout(cinematicAutoCloseTimer);
-                cinematicAutoCloseTimer = null;
-            }
-        }
-
-        document.getElementById('btnSkipReveal').addEventListener('click', closeCinematicOverlay);
-        document.getElementById('btnReplayReveal').addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            triggerCinematicReveal();
-        });
-
-        function showUnlockedView() {
-            lockedView.classList.remove('view-visible');
-            lockedView.classList.add('view-hidden');
-            unlockedView.classList.remove('view-hidden');
-            unlockedView.classList.add('view-visible');
-
-            celebrationActive = true;
-            triggerCinematicReveal();
-
-            if (isPreviewMode && !isMidnightReached) {
-                previewBanner.classList.remove('hidden');
-                previewBtnLabel.textContent = 'Back to Countdown';
-            } else {
-                previewBanner.classList.add('hidden');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function showLockedView() {
-            closeCinematicOverlay();
-            unlockedView.classList.remove('view-visible');
-            unlockedView.classList.add('view-hidden');
-            lockedView.classList.remove('view-hidden');
-            lockedView.classList.add('view-visible');
-
-            celebrationActive = false;
-            previewBanner.classList.add('hidden');
-            previewBtnLabel.textContent = 'Preview Unlock (Test)';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        document.getElementById('btnPreviewToggle').addEventListener('click', () => {
-            if (!celebrationActive) {
-                isPreviewMode = true;
-                showUnlockedView();
-            } else {
-                isPreviewMode = false;
-                showLockedView();
-            }
-        });
-        document.getElementById('btnBackToCountdown').addEventListener('click', () => {
-            isPreviewMode = false;
-            showLockedView();
-        });
-
-        /* =========================================================
-         * 6. "REASONS I LOVE YOU" CAROUSEL
-         * ========================================================= */
-        const noteText = document.getElementById('noteText');
-        const noteCounter = document.getElementById('noteCounter');
-        const noteDots = document.getElementById('noteDots');
-        const noteCard = document.getElementById('noteCard');
-
-        function renderDots() {
-            noteDots.innerHTML = '';
-            LOVE_NOTES.forEach((_, idx) => {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = `h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentNoteIndex ? 'w-5 bg-amber-200' : 'w-1.5 bg-white/25 hover:bg-white/50'}`;
-                dot.addEventListener('click', () => goToNote(idx));
-                noteDots.appendChild(dot);
-            });
-        }
-
-        function goToNote(idx) {
-            currentNoteIndex = (idx + LOVE_NOTES.length) % LOVE_NOTES.length;
-            noteCard.style.opacity = '0';
-            noteCard.style.transform = 'scale(0.97)';
-            setTimeout(() => {
-                noteCounter.textContent = `Note ${currentNoteIndex + 1} of ${LOVE_NOTES.length}`;
-                noteText.textContent = `"${LOVE_NOTES[currentNoteIndex]}"`;
-                renderDots();
-                noteCard.style.opacity = '1';
-                noteCard.style.transform = 'scale(1)';
-            }, 180);
-        }
-
-        document.getElementById('prevNote').addEventListener('click', () => goToNote(currentNoteIndex - 1));
-        document.getElementById('nextNote').addEventListener('click', () => goToNote(currentNoteIndex + 1));
-        noteCard.addEventListener('click', () => goToNote(currentNoteIndex + 1));
-
-        /* =========================================================
-         * 7. CUSTOMIZE MODAL LOGIC
-         * ========================================================= */
-        const modal = document.getElementById('customizeModal');
-        const modalContent = document.getElementById('modalContent');
-        const toast = document.getElementById('toast');
-
-        function openModal() {
-            document.getElementById('inputHerName').value = userData.herName;
-            document.getElementById('inputMessage').value = userData.message;
-            document.getElementById('inputHisName').value = userData.hisName;
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            modalContent.classList.remove('scale-95');
-            modalContent.classList.add('scale-100');
-        }
-
-        function closeModal() {
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            modalContent.classList.remove('scale-100');
-            modalContent.classList.add('scale-95');
-        }
-
-        function showToast(msg) {
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-3'), 2600);
-        }
-
-        document.getElementById('btnCustomize').addEventListener('click', openModal);
-        document.getElementById('closeModal').addEventListener('click', closeModal);
-        document.getElementById('cancelModal').addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
-        document.getElementById('customizeForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            userData = {
-                herName: document.getElementById('inputHerName').value.trim() || DEFAULT_DATA.herName,
-                message: document.getElementById('inputMessage').value.trim() || DEFAULT_DATA.message,
-                hisName: document.getElementById('inputHisName').value.trim() || DEFAULT_DATA.hisName
-            };
-            saveJSON(STORAGE_KEY, userData);
-            renderPersonalization();
-            closeModal();
-            showToast('Saved your personalized message! ✨');
-        });
-
-        /* =========================================================
-         * 8. CANVAS ENGINE: STARS, BOKEH, FIREWORKS & HEARTS
-         * ========================================================= */
-        const canvas = document.getElementById('bgCanvas');
-        const ctx = canvas.getContext('2d');
-        let cw, ch;
-        let frameCount = 0;
-
-        function resizeCanvas() {
-            cw = canvas.width = window.innerWidth;
-            ch = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        const stars = Array.from({ length: 135 }, () => ({
-            x: Math.random() * cw,
-            y: Math.random() * ch,
-            r: Math.random() * 1.6 + 0.3,
-            alpha: Math.random() * 0.8 + 0.2,
-            speed: Math.random() * 0.015 + 0.005,
-            dir: Math.random() > 0.5 ? 1 : -1
-        }));
-
-        const bokehOrbs = Array.from({ length: 18 }, () => ({
-            x: Math.random() * cw,
-            y: Math.random() * ch,
-            r: Math.random() * 48 + 20,
-            vx: (Math.random() - 0.5) * 0.28,
-            vy: -Math.random() * 0.25 - 0.08,
-            alpha: Math.random() * 0.065 + 0.02,
-            color: ['#fce3c8', '#e8a598', '#f5d09b', '#d8b4fe'][Math.floor(Math.random() * 4)]
-        }));
-
-        let rockets = [];
-        let fireworks = [];
-        let sparkles = [];
-        let hearts = [];
-        const colors = ['#fce3c8', '#e8a598', '#f5d09b', '#ffd1dc', '#fff1d6', '#f7b7a3', '#ffe4b5'];
-
-        function spawnHeart() {
-            hearts.push({
-                x: Math.random() * cw,
-                y: ch + 20,
-                size: Math.random() * 9 + 7,
-                speedY: Math.random() * 0.8 + 0.45,
-                swayOffset: Math.random() * Math.PI * 2,
-                alpha: Math.random() * 0.45 + 0.2,
-                color: Math.random() > 0.5 ? '#e8a598' : '#fce3c8'
-            });
-        }
-
-        function drawHeart(x, y, size, color, alpha) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            const topCurveHeight = size * 0.3;
-            ctx.moveTo(0, topCurveHeight);
-            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
-            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 2, 0, size);
-            ctx.bezierCurveTo(0, (size + topCurveHeight) / 2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
-            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-        }
-
-        function createGoldenSparkleBurst(x, y) {
-            for (let i = 0; i < 32; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 3.2 + 0.8;
-                sparkles.push({
-                    x, y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 0.8,
-                    life: 1,
-                    size: Math.random() * 2.4 + 1,
-                    color: i % 2 === 0 ? '#fce3c8' : '#e8a598'
                 });
-            }
-        }
 
-        function launchRocket(targetX, targetY, type = 'auto') {
-            const chosenType = type === 'auto'
-                ? (['heart', 'chrysanthemum', 'willow'][Math.floor(Math.random() * 3)])
-                : type;
-            const color = colors[Math.floor(Math.random() * colors.length)];
-            rockets.push({
-                x: targetX + (Math.random() - 0.5) * 80,
-                y: ch + 10,
-                targetX,
-                targetY,
-                vy: -(ch - targetY) / 38 - 1.5,
-                color,
-                type: chosenType,
-                trail: []
+                setTimeout(() => subtitleEl.classList.add('animate-subtitle-fade'), 950);
+                setTimeout(() => skipBtn.classList.remove('opacity-0'), 1400);
+                spawnFireworksBurst(5);
+            }
+
+            function hideCinematicReveal() {
+                overlay.classList.remove('overlay-visible');
+                overlay.classList.add('overlay-hidden');
+            }
+
+            skipBtn.addEventListener('click', hideCinematicReveal);
+            document.getElementById('btnReplayReveal').addEventListener('click', playCinematicReveal);
+
+            function setUnlockedState(isUnlocked, isPreview) {
+                previewUnlocked = Boolean(isPreview);
+                previewBanner.classList.toggle('hidden', !previewUnlocked);
+                previewBtnLabel.textContent = previewUnlocked ? 'Exit Preview' : 'Preview Unlock (Test)';
+
+                if (isUnlocked) {
+                    lockedView.classList.remove('view-visible');
+                    lockedView.classList.add('view-hidden');
+                    unlockedView.classList.remove('view-hidden');
+                    unlockedView.classList.add('view-visible');
+                    if (!revealPlayed) {
+                        revealPlayed = true;
+                        playCinematicReveal();
+                    }
+                } else {
+                    unlockedView.classList.remove('view-visible');
+                    unlockedView.classList.add('view-hidden');
+                    lockedView.classList.remove('view-hidden');
+                    lockedView.classList.add('view-visible');
+                    hideCinematicReveal();
+                }
+            }
+
+            function tickCountdown() {
+                const now = Date.now();
+                const diff = TARGET_TIME - now;
+                if (diff <= 0) {
+                    ['days', 'hours', 'minutes', 'seconds'].forEach(id => (document.getElementById(id).textContent = '00'));
+                    if (!previewUnlocked) setUnlockedState(true, false);
+                    return;
+                }
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                document.getElementById('days').textContent = String(d).padStart(2, '0');
+                document.getElementById('hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+                if (!previewUnlocked) setUnlockedState(false, false);
+            }
+
+            document.getElementById('btnPreviewToggle').addEventListener('click', () => {
+                if (unlockedView.classList.contains('view-visible') && previewUnlocked) {
+                    revealPlayed = false;
+                    setUnlockedState(false, false);
+                } else {
+                    revealPlayed = false;
+                    setUnlockedState(true, true);
+                }
             });
-        }
-
-        function createFirework(x, y, type = 'chrysanthemum') {
-            const primaryColor = colors[Math.floor(Math.random() * colors.length)];
-            const secondaryColor = colors[Math.floor(Math.random() * colors.length)];
-            const isWillow = type === 'willow';
-            const count = isWillow ? 52 : 44 + Math.floor(Math.random() * 20);
-
-            for (let i = 0; i < count; i++) {
-                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
-                const speed = isWillow ? (Math.random() * 2.8 + 1.1) : (Math.random() * 4.2 + 1.4);
-                fireworks.push({
-                    x, y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    life: 1,
-                    decay: isWillow ? (Math.random() * 0.008 + 0.006) : (Math.random() * 0.013 + 0.009),
-                    gravity: isWillow ? 0.045 : 0.032,
-                    size: isWillow ? Math.random() * 2.4 + 1.2 : Math.random() * 2.2 + 1,
-                    color: i % 3 === 0 ? secondaryColor : primaryColor,
-                    trail: [],
-                    crackle: Math.random() > 0.72
-                });
-            }
-        }
-
-        function createHeartFirework(x, y) {
-            const color = Math.random() > 0.45 ? '#ffd1dc' : '#e8a598';
-            const accent = '#fce3c8';
-            const count = 48;
-            for (let i = 0; i < count; i++) {
-                const t = (Math.PI * 2 * i) / count;
-                const hx = 16 * Math.pow(Math.sin(t), 3);
-                const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-                const scale = 0.24 + Math.random() * 0.04;
-                fireworks.push({
-                    x, y,
-                    vx: hx * scale,
-                    vy: hy * scale,
-                    life: 1,
-                    decay: Math.random() * 0.009 + 0.008,
-                    gravity: 0.018,
-                    size: Math.random() * 2.4 + 1.4,
-                    color: i % 4 === 0 ? accent : color,
-                    trail: [],
-                    crackle: Math.random() > 0.65
-                });
-            }
-        }
-
-        function launchGrandFinale() {
-            setTimeout(() => createHeartFirework(cw * 0.5, ch * 0.32), 450);
-            const schedule = [
-                { t: 100, x: 0.25, y: 0.28, type: 'chrysanthemum' },
-                { t: 280, x: 0.75, y: 0.26, type: 'willow' },
-                { t: 850, x: 0.2,  y: 0.36, type: 'willow' },
-                { t: 1100, x: 0.8, y: 0.34, type: 'chrysanthemum' },
-                { t: 1400, x: 0.5, y: 0.24, type: 'heart' },
-                { t: 1950, x: 0.34, y: 0.28, type: 'heart' },
-                { t: 2300, x: 0.66, y: 0.3, type: 'willow' },
-                { t: 2800, x: 0.5, y: 0.36, type: 'chrysanthemum' }
-            ];
-            schedule.forEach(s => {
-                setTimeout(() => launchRocket(cw * s.x, ch * s.y, s.type), s.t);
+            document.getElementById('btnBackToCountdown').addEventListener('click', () => {
+                revealPlayed = false;
+                setUnlockedState(false, false);
             });
-            for (let i = 0; i < 12; i++) {
-                setTimeout(() => spawnHeart(), i * 240);
+
+            const modal = document.getElementById('customizeModal');
+            const modalContent = document.getElementById('modalContent');
+            function openModal() {
+                document.getElementById('inputHerName').value = config.herName;
+                document.getElementById('inputMessage').value = config.message;
+                document.getElementById('inputHisName').value = config.hisName;
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
             }
-        }
-
-        function animate() {
-            frameCount++;
-            ctx.clearRect(0, 0, cw, ch);
-
-            // 1. Twinkling Stars
-            for (const s of stars) {
-                s.alpha += s.speed * s.dir;
-                if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
-                if (s.alpha <= 0.15) { s.alpha = 0.15; s.dir = 1; }
-                ctx.save();
-                ctx.globalAlpha = s.alpha;
-                ctx.fillStyle = '#fff5e4';
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+            function closeModal() {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalContent.classList.add('scale-95');
             }
-
-            // 2. Soft Floating Bokeh Orbs
-            const orbBoost = celebrationActive ? 1.25 : 0.75;
-            for (const orb of bokehOrbs) {
-                orb.x += orb.vx;
-                orb.y += orb.vy;
-                if (orb.y < -orb.r) { orb.y = ch + orb.r; orb.x = Math.random() * cw; }
-                if (orb.x < -orb.r) orb.x = cw + orb.r;
-                if (orb.x > cw + orb.r) orb.x = -orb.r;
-                const grad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.r);
-                grad.addColorStop(0, orb.color);
-                grad.addColorStop(1, 'transparent');
-                ctx.save();
-                ctx.globalAlpha = orb.alpha * orbBoost;
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            // 3. Ambient Celebration Spawners
-            if (celebrationActive) {
-                if (frameCount % 68 === 0) {
-                    launchRocket(cw * (0.15 + Math.random() * 0.7), ch * (0.16 + Math.random() * 0.34), 'auto');
-                }
-                if (frameCount % 26 === 0 && hearts.length < 28) spawnHeart();
-            }
-
-            // 4. Rising Rockets
-            for (let i = rockets.length - 1; i >= 0; i--) {
-                const r = rockets[i];
-                r.trail.push({ x: r.x, y: r.y });
-                if (r.trail.length > 10) r.trail.shift();
-                r.x += (r.targetX - r.x) * 0.06;
-                r.y += r.vy;
-                r.vy *= 0.985;
-
-                if (r.trail.length > 1) {
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.moveTo(r.trail[0].x, r.trail[0].y);
-                    for (let j = 1; j < r.trail.length; j++) ctx.lineTo(r.trail[j].x, r.trail[j].y);
-                    ctx.strokeStyle = r.color;
-                    ctx.lineWidth = 2;
-                    ctx.globalAlpha = 0.65;
-                    ctx.stroke();
-                    ctx.restore();
-                }
-
-                ctx.save();
-                ctx.fillStyle = '#fff5e4';
-                ctx.beginPath();
-                ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-
-                if (r.y <= r.targetY || r.vy >= -0.8) {
-                    if (r.type === 'heart') createHeartFirework(r.x, r.y);
-                    else createFirework(r.x, r.y, r.type);
-                    rockets.splice(i, 1);
-                }
-            }
-
-            // 5. Fireworks
-            for (let i = fireworks.length - 1; i >= 0; i--) {
-                const p = fireworks[i];
-                p.trail.push({ x: p.x, y: p.y });
-                if (p.trail.length > 6) p.trail.shift();
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += p.gravity;
-                p.vx *= 0.982;
-                p.life -= p.decay;
-
-                if (p.crackle && p.life < 0.35 && p.life > 0.28 && Math.random() > 0.88) {
-                    sparkles.push({
-                        x: p.x, y: p.y,
-                        vx: (Math.random() - 0.5) * 1.4,
-                        vy: (Math.random() - 0.5) * 1.4,
-                        life: 0.9,
-                        size: Math.random() * 1.4 + 0.6,
-                        color: '#fff5e4'
-                    });
-                }
-
-                if (p.life <= 0) { fireworks.splice(i, 1); continue; }
-
-                if (p.trail.length > 1) {
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.moveTo(p.trail[0].x, p.trail[0].y);
-                    for (let j = 1; j < p.trail.length; j++) ctx.lineTo(p.trail[j].x, p.trail[j].y);
-                    ctx.strokeStyle = p.color;
-                    ctx.lineWidth = p.size * 0.75;
-                    ctx.globalAlpha = p.life * 0.45;
-                    ctx.stroke();
-                    ctx.restore();
-                }
-
-                ctx.save();
-                ctx.globalAlpha = p.life;
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            // 6. Sparkles
-            for (let i = sparkles.length - 1; i >= 0; i--) {
-                const sp = sparkles[i];
-                sp.x += sp.vx;
-                sp.y += sp.vy;
-                sp.vy += 0.03;
-                sp.life -= 0.025;
-                if (sp.life <= 0) { sparkles.splice(i, 1); continue; }
-                ctx.save();
-                ctx.globalAlpha = sp.life;
-                ctx.fillStyle = sp.color;
-                ctx.beginPath();
-                ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            // 7. Floating Hearts
-            for (let i = hearts.length - 1; i >= 0; i--) {
-                const h = hearts[i];
-                h.y -= h.speedY;
-                const xPos = h.x + Math.sin(frameCount * 0.02 + h.swayOffset) * 18;
-                drawHeart(xPos, h.y, h.size, h.color, h.alpha);
-                if (h.y < -30) hearts.splice(i, 1);
-            }
-
-            requestAnimationFrame(animate);
-        }
-
-        /* =========================================================
-         * 9. SECRET CREATOR MODE TOGGLE
-         * ========================================================= */
-        let isCreatorMode = false;
-        let secretTapCount = 0;
-        let secretTapTimer = null;
-
-        function setCreatorMode(enabled) {
-            isCreatorMode = enabled;
-            document.body.classList.toggle('creator-mode', isCreatorMode);
-            showToast(isCreatorMode ? 'Creator Mode: ON ✨' : 'Creator Mode: OFF');
-        }
-
-        function toggleCreatorMode() {
-            setCreatorMode(!isCreatorMode);
-        }
-
-        document.getElementById('secret-creator-trigger').addEventListener('click', () => {
-            secretTapCount++;
-            if (secretTapTimer) clearTimeout(secretTapTimer);
-
-            if (secretTapCount >= 3) {
-                secretTapCount = 0;
-                toggleCreatorMode();
-                return;
-            }
-
-            secretTapTimer = setTimeout(() => {
-                secretTapCount = 0;
-            }, 1500);
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+            document.getElementById('btnCustomize').addEventListener('click', openModal);
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('customizeForm').addEventListener('submit', e => {
                 e.preventDefault();
-                toggleCreatorMode();
-            }
-        });
+                config.herName = document.getElementById('inputHerName').value.trim() || DEFAULT_CONFIG.herName;
+                config.message = document.getElementById('inputMessage').value.trim() || DEFAULT_CONFIG.message;
+                config.hisName = document.getElementById('inputHisName').value.trim() || DEFAULT_CONFIG.hisName;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+                applyConfigToDOM();
+                closeModal();
+            });
+            document.getElementById('resetDefaults').addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                config = structuredClone(DEFAULT_CONFIG);
+                applyConfigToDOM();
+                closeModal();
+            });
 
-        /* =========================================================
-         * 10. INITIALIZE
-         * ========================================================= */
-        window.onload = function () {
-            renderPersonalization();
-            setupSoloSpotlight();
-            renderPhotoGallery();
-            noteText.textContent = `"${LOVE_NOTES[0]}"`;
-            renderDots();
-            updateTimer();
-            setInterval(updateTimer, 1000);
-            animate();
-        };
+            // Hidden Creator Mode (triple-tap ✦ or Ctrl+Shift+E)
+            let tapTimes = [];
+            const trigger = document.getElementById('secret-creator-trigger');
+            trigger.addEventListener('click', () => {
+                const now = Date.now();
+                tapTimes = tapTimes.filter(t => now - t < 900);
+                tapTimes.push(now);
+                if (tapTimes.length >= 3) {
+                    tapTimes = [];
+                    document.body.classList.toggle('creator-mode');
+                }
+            });
+            document.addEventListener('keydown', e => {
+                if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+                    document.body.classList.toggle('creator-mode');
+                }
+            });
+
+            // Canvas Fireworks & Stars
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const stars = Array.from({ length: 90 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                r: Math.random() * 1.4 + 0.3,
+                a: Math.random()
+            }));
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function spawnFireworksBurst(count = 3) {
+                const palette = ['#fce3c8', '#e8a598', '#f5d09b', '#c4b5fd', '#fda4af'];
+                for (let b = 0; b < count; b++) {
+                    const cx = canvas.width * (0.2 + Math.random() * 0.6);
+                    const cy = canvas.height * (0.18 + Math.random() * 0.35);
+                    const color = palette[Math.floor(Math.random() * palette.length)];
+                    for (let i = 0; i < 36; i++) {
+                        const angle = (Math.PI * 2 * i) / 36 + Math.random() * 0.15;
+                        const speed = 1.6 + Math.random() * 3.8;
+                        particles.push({
+                            x: cx, y: cy,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            alpha: 1,
+                            color
+                        });
+                    }
+                }
+            }
+
+            function drawFrame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(s => {
+                    s.a += 0.015;
+                    ctx.fillStyle = `rgba(252,227,200,${0.25 + 0.45 * Math.abs(Math.sin(s.a))})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                particles = particles.filter(p => p.alpha > 0.02);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.045;
+                    p.vx *= 0.985;
+                    p.alpha *= 0.972;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(drawFrame);
+            }
+
+            applyConfigToDOM();
+            tickCountdown();
+            setInterval(tickCountdown, 1000);
+            drawFrame();
+        })();
     </script>
 </body>
 </html>
